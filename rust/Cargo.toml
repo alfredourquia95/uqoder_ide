@@ -1,0 +1,29 @@
+[workspace]
+members = ["uqoder-core", "uqoder-infra", "uqoder-bridge"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+uqoder-core = { path = "uqoder-core" }
+uqoder-infra = { path = "uqoder-infra" }
+anyhow = "1.0.100"
+thiserror = "2.0.18"
+tempfile = "3.24.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.bench]
+debug = "line-tables-only"

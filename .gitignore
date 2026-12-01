@@ -1,0 +1,25 @@
+# Herramientas locales aisladas
+.tools/
+
+# Rust
+rust/target/
+rust/**/target/
+
+# Flutter/Dart
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/pubspec_overrides.yaml
+
+# Configuración local de editores/Android
+.idea/
+app/.idea/
+*.iml
+app/android/local.properties
+app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+
+# Sistema
+.DS_Store
+*.log

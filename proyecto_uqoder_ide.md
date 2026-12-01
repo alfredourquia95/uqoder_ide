@@ -873,9 +873,10 @@ Si el hardware no tiene NPU, no se promete NPU.
 
 ---
 
-Última actualización: repo vacío. Iteración 0 no iniciada.
+Última actualización: MVP local en recuperación desde un scaffold FRB incompleto.
+Alcance vigente: workspace + editor básico + terminal PTY + SQLite/sesiones, sin proot ni LSP.
 Hardware objetivo: tablet Helio G99 + 8GB RAM.
-Siguiente hito: cargo new --lib rust/uqoder-core con ping() y un test verde.
+Siguiente hito: base compilable y vertical `ping` real/mock; después cada capacidad del MVP con tests.
 
 ```
 
