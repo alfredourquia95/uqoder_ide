@@ -37,3 +37,31 @@ jobs:
         working-directory: app
       - run: flutter test
         working-directory: app
+
+  apk:
+    name: APK Android
+    needs: [rust, flutter]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: app
+      - run: flutter build apk --release --target-platform android-arm64
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uqoder-ide-arm64-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
