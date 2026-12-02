@@ -1,17 +1,33 @@
-# uqoder_ide
+# Aplicación Flutter de UQODER IDE
 
-A new Flutter project.
+Esta carpeta contiene únicamente la presentación y los adaptadores de API. El dominio, filesystem, PTY y SQLite viven en `../rust/`.
 
-## Getting Started
+## Estructura
 
-This project is a starting point for a Flutter application.
+- `lib/api/`: abstracción `UqoderApi`, implementación FRB y mock.
+- `lib/features/`: widgets y ViewModels, sin reglas de negocio ni IO directa.
+- `lib/src/rust/`: código generado por FRB; no editar manualmente.
+- `rust_builder/`: integración Android/Cargokit del bridge.
+- `test/`: pruebas con mocks.
+- `integration_test/`: integración real que requiere dispositivo y validación humana.
 
-A few resources to get you started if this is your first Flutter project:
+Las fronteras completas están en `../docs/ARCHITECTURE.md`. Para modificar una llamada compartida, seguir primero `../docs/UI_CONTRACT.md` y `../docs/BRIDGE.md`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Comprobaciones automatizadas
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter pub get
+flutter analyze
+flutter test
+```
+
+Desde la raíz del repositorio también están disponibles `just analyze`, `just test-ui`, `just regen-bridge` y `just ci`.
+
+## Validación interactiva humana
+
+```sh
+flutter run -d chrome --dart-define=USE_MOCK=true
+flutter run -d android
+```
+
+El agente no ejecuta estas validaciones interactivas. La APK de las iteraciones publicadas se genera en GitHub Actions exclusivamente para ARM64.

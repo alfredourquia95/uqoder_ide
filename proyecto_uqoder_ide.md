@@ -1,9 +1,12 @@
 ```markdown
 # UQODER IDE — Documento Maestro del Proyecto
 
-> **Proyecto nuevo. Repo vacío. Iteración 0 empieza de cero.**
-> Este es el único documento que se lee al empezar.
-> Si algo no está aquí, no existe.
+> **Estado actual:** documento fundacional e histórico. El MVP descrito como trabajo
+> inicial ya está implementado; las referencias a un repo vacío pertenecen al arranque.
+> Para el estado y el trabajo diario se consultan `README.md`, `docs/ROADMAP.md`,
+> `docs/ITERATIONS.md`, `docs/BACKLOG.md` y `docs/FEEDBACK.md`.
+> Las decisiones duraderas se registran en `docs/adr/` y los contratos técnicos en
+> `docs/ARCHITECTURE.md` y `docs/UI_CONTRACT.md`.
 >
 > **Regla de oro:** si una decisión no cabe aquí en 3 líneas, no es una decisión:
 > es una discusión pendiente. Se abre un ADR en `docs/adr/` y se decide ahí.
@@ -403,7 +406,7 @@ Un solo documento, una tabla. Crece cuando crece la UI, no antes.
 
 Componente Flutter Lee de Rust Emite a Rust
 HomeScreen PingResult ping()
-(se añade una fila por cada widget nuevo)  
+(se añade una fila por cada widget nuevo)
 
 Las 5 reglas de evolución
 
