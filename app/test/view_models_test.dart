@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:uqoder_ide/api/uqoder_api_mock.dart';
 import 'package:uqoder_ide/features/editor/editor_view_model.dart';
 import 'package:uqoder_ide/features/home/home_view_model.dart';
+import 'package:uqoder_ide/features/home/panels_view_model.dart';
 import 'package:uqoder_ide/features/terminal/terminal_view_model.dart';
 
 void main() {
@@ -62,5 +63,26 @@ void main() {
     expect(terminal.hasExited, isTrue);
     terminal.dispose();
     await api.dispose();
+  });
+
+  test('PanelsViewModel alterna la visibilidad de los paneles', () {
+    final panels = PanelsViewModel();
+
+    expect(panels.showFiles, isTrue);
+    expect(panels.showTerminal, isTrue);
+
+    panels.toggleTerminal();
+    expect(panels.showTerminal, isFalse);
+    expect(panels.showFiles, isTrue);
+
+    panels.setTerminal(true);
+    expect(panels.showTerminal, isTrue);
+
+    panels.setFiles(false);
+    expect(panels.showFiles, isFalse);
+    panels.setFiles(true);
+    expect(panels.showFiles, isTrue);
+
+    panels.dispose();
   });
 }

@@ -4,7 +4,52 @@ La unidad de avance es una iteración pequeña con un resultado observable. El o
 
 ## Iteración activa
 
-**Ninguna.** La próxima será `IT-001` y se preparará a partir de la primera mejora priorizada en `docs/BACKLOG.md`.
+**IT-001 — Interfaz con paneles dinámicos tipo VS Code.** Estado: en validación humana. Origen: `MEJ-001` (`EXP-002`).
+
+### IT-001 — Interfaz con paneles dinámicos tipo VS Code
+
+- **Mejora origen:** `MEJ-001`.
+- **Estado:** en curso.
+- **Objetivo:** ofrecer explorador y terminal alternables, acoplados en pantallas anchas y superpuestos en estrechas, con una estética oscura lima y terminal translúcida.
+- **Problema y evidencia:** `EXP-002` — la interfaz actual no ofrece paneles dinámicos tipo VS Code.
+- **Resultado observable:** distribución de paneles con visibilidad alternable en Flutter.
+- **Fuera de alcance:** contrato FRB, Rust, infra, proot, LSP, visión.
+- **Capas afectadas:** Flutter (`app/lib/features`).
+
+#### Criterios de aceptación
+
+- [x] Existe un diseño de explorador y terminal con visibilidad alternable y superposición en pantallas estrechas.
+- [x] Pruebas Flutter del módulo de UI afectado pasan.
+- [ ] El usuario valida legibilidad e interacción táctil en tablet.
+
+#### Plan mínimo
+
+1. Explorar la estructura actual de `app/lib/features` y definir el componente de distribución de paneles.
+2. Implementar el cambio mínimo en Flutter con su prueba.
+3. Ejecutar `just ci` (o las pruebas específicas del módulo Flutter).
+4. Revisar el diff y documentar.
+
+#### Validación automatizada
+
+- [x] Pruebas específicas: `flutter test test/widget_test.dart`, 14 casos superados.
+- [x] Equivalente de `just ci` ejecutado (la herramienta `just` no está instalada): formato y clippy Rust, pruebas Rust, `flutter analyze` y 22 pruebas Flutter superados.
+- [ ] CI de GitHub: pendiente; no se ha publicado ni hecho commit.
+- [ ] APK ARM64, si aplica: pendiente.
+
+#### Validación humana
+
+- **Versión o commit:** pendiente.
+- **Dispositivo:** pendiente.
+- **Pasos a comprobar:** mostrar/ocultar paneles principales en tablet.
+- **Resultado:** pendiente.
+- **Evidencia o comentario del usuario:** pendiente.
+
+#### Cierre
+
+- **Archivos o componentes modificados:** tema, pantalla principal, explorador, editor, terminal, `PanelsViewModel`, `GlassSurface`, pruebas Flutter y dependencia `lucide_icons_flutter`.
+- **Resultado:** interfaz oscura lima con explorador y terminal alternables, paneles acoplados en pantallas anchas y superpuestos en estrechas; automatización verde.
+- **Limitaciones conocidas:** falta validación visual/táctil en tablet, CI de GitHub y APK ARM64; los recientes se muestran en un menú flotante en lugar de una barra permanente.
+- **Nuevas observaciones para el backlog:** pendiente de la validación humana.
 
 ## Flujo progresivo
 
@@ -56,6 +101,7 @@ Una mejora puede quedar `en validación`; no se marca como terminada solo porque
 | Iteración | Resultado | Estado | Evidencia |
 |---|---|---|---|
 | Fase 1 | MVP con workspace, editor, PTY, SQLite, FRB, mocks, CI y APK ARM64 | Cerrada | [Reporte de fase 1](PHASE_1_REPORT.md) |
+| IT-001 | Interfaz con paneles dinámicos tipo VS Code | En validación humana | `MEJ-001`, `EXP-002` |
 
 ## Plantilla para una iteración
 

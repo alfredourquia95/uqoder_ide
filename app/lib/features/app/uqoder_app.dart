@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../api/uqoder_api.dart';
 import '../home/home_screen.dart';
+import 'uqoder_theme.dart';
 
 class UqoderApp extends StatefulWidget {
   const UqoderApp({super.key, required this.api, required this.initialSession});
@@ -27,10 +28,7 @@ class _UqoderAppState extends State<UqoderApp> {
     return MaterialApp(
       title: 'UQODER IDE',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
+      theme: buildUqoderTheme(),
       home: HomeScreen(api: widget.api, initialSession: widget.initialSession),
     );
   }
@@ -45,6 +43,7 @@ class StartupErrorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'UQODER IDE',
+      theme: buildUqoderTheme(),
       home: Scaffold(
         body: SafeArea(
           child: Center(

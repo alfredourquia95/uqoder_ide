@@ -42,6 +42,8 @@ void main() {
       find.byKey(const Key('editor-field')),
     );
     expect(field.controller!.text, contains('void main()'));
+    await tester.tap(find.byKey(const Key('recent-files-menu')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('recent-file-lib/main.dart')), findsOneWidget);
     expect(find.text('lib/main.dart'), findsWidgets);
   });
@@ -120,6 +122,8 @@ void main() {
     await pumpApp(tester, api);
     expect(find.byKey(const Key('workspace-empty')), findsOneWidget);
     expect(find.byKey(const Key('editor-empty')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('recent-files-menu')));
+    await tester.pumpAndSettle();
     expect(find.text('Sin archivos recientes'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -174,17 +178,49 @@ void main() {
     expect(find.byKey(const Key('workspace-entry-docs')), findsOneWidget);
   });
 
-  testWidgets('portrait cambia de panel al abrir un archivo', (tester) async {
+  testWidgets('portrait superpone explorador y terminal sobre el editor', (
+    tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(500, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final api = MockUqoderApi.normal();
     await pumpApp(tester, api);
-    expect(find.byType(NavigationBar), findsOneWidget);
-    await tester.tap(find.text('Archivos'));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('toggle-files')), findsOneWidget);
+    expect(find.byKey(const Key('toggle-terminal')), findsOneWidget);
+    expect(find.byKey(const Key('editor-field')), findsOneWidget);
+    expect(find.byKey(const Key('workspace-entry-README.md')), findsOneWidget);
+    expect(find.byKey(const Key('terminal-prompt')), findsOneWidget);
     await tester.tap(find.byKey(const Key('workspace-entry-README.md')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('editor-field')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('paneles superpuestos se pueden mostrar y ocultar', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(500, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final api = MockUqoderApi.normal();
+    await pumpApp(tester, api);
+
+    await tester.tap(find.byKey(const Key('toggle-files')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('workspace-entry-README.md')), findsNothing);
+    expect(find.byKey(const Key('editor-field')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('toggle-files')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('workspace-entry-README.md')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('toggle-terminal')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('terminal-input')), findsNothing);
+    expect(find.byKey(const Key('editor-field')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('toggle-terminal')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('terminal-input')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

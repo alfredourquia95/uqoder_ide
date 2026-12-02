@@ -24,7 +24,23 @@ Estados: `nuevo`, `necesita detalle`, `triado` o `cerrado`.
 - **Alcance:** no constituye una validación exhaustiva de editor, terminal, persistencia ni restauración de sesión.
 - **Estado:** cerrado.
 
-No hay todavía críticas de uso pendientes de triaje.
+### EXP-002 — Interfaz similar a VS Code con paneles dinámicos
+
+- **Fecha:** 2026-12-02.
+- **Estado:** triado.
+- **Versión o commit:** pendiente.
+- **Dispositivo y Android:** pendiente.
+- **Flujo o pantalla:** interfaz principal de la IDE.
+- **Qué intentaba hacer:** trabajar con una interfaz organizada como VS Code, con paneles dinámicos (explorador de archivos, editor, terminal, barra de estado) que se puedan mostrar, ocultar, acoplar y reorganizar.
+- **Qué esperaba:** una disposición flexible de paneles que adapte el espacio de trabajo a cada tarea.
+- **Qué ocurrió:** la interfaz actual no ofrece paneles dinámicos tipo VS Code.
+- **Frecuencia:** siempre.
+- **Impacto percibido:** molesta / idea.
+- **Comentarios literales:** «podemos iterar en mejorar la interfaz y hacerla mas similar a vs code con los paneles dinamicos»; «la quiero dinamica con un disena de ide moderno y paquetes de iconos modernos, una terminal estilo transparente y muy moderna con el signo $ y colores elegantes y usa un tema oscuro intenso con un verde limon de detalles. los paneles deben verse superpuestos y un efectos semitransparente, detalles de un ide moderno y futurista».
+- **Dirección visual añadida:** tema oscuro intenso con detalles verde limón, iconografía moderna, terminal translúcida con `$` y paneles superpuestos semitransparentes.
+- **Evidencia opcional:** ninguna.
+- **Preguntas pendientes:** validar legibilidad, interacción táctil y composición en tablet.
+- **Triaje:** `MEJ-001`.
 
 ## Plantilla para la siguiente entrada
 

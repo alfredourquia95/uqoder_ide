@@ -1,5 +1,7 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/uqoder_theme.dart';
 import 'editor_view_model.dart';
 
 class EditorPane extends StatelessWidget {
@@ -15,21 +17,52 @@ class EditorPane extends StatelessWidget {
         final document = viewModel.document;
         return Column(
           children: [
-            SizedBox(
-              height: 52,
+            Container(
+              height: 48,
+              padding: const EdgeInsets.only(left: 16, right: 8),
+              decoration: const BoxDecoration(
+                color: Color(0x65101610),
+                border: Border(bottom: BorderSide(color: UqoderColors.border)),
+              ),
               child: Row(
                 children: [
+                  const Icon(
+                    LucideIcons.fileCode2,
+                    size: 16,
+                    color: UqoderColors.lime,
+                  ),
+                  const SizedBox(width: 9),
                   Expanded(
-                    child: Text(
-                      document?.path ?? 'Ningún documento',
-                      key: const Key('editor-path'),
-                      overflow: TextOverflow.ellipsis,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          document?.path.split('/').last ?? 'Editor',
+                          key: const Key('editor-path'),
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 12, height: 1.2),
+                        ),
+                        if (document != null)
+                          Text(
+                            document.path,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              color: UqoderColors.textMuted,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   if (document != null)
                     Text(
                       'rev. ${document.revision}',
                       key: const Key('editor-revision'),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: UqoderColors.textMuted,
+                      ),
                     ),
                   IconButton(
                     key: const Key('editor-save'),
@@ -45,7 +78,10 @@ class EditorPane extends StatelessWidget {
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.save),
+                        : const Icon(
+                            LucideIcons.save,
+                            color: UqoderColors.lime,
+                          ),
                   ),
                 ],
               ),
@@ -59,8 +95,9 @@ class EditorPane extends StatelessWidget {
             Expanded(
               child: document == null
                   ? _EmptyEditor(viewModel: viewModel)
-                  : Padding(
-                      padding: const EdgeInsets.all(8),
+                  : Container(
+                      color: const Color(0x42090D09),
+                      padding: const EdgeInsets.all(16),
                       child: TextField(
                         key: const Key('editor-field'),
                         controller: viewModel.controller,
@@ -69,10 +106,12 @@ class EditorPane extends StatelessWidget {
                         minLines: null,
                         keyboardType: TextInputType.multiline,
                         textAlignVertical: TextAlignVertical.top,
+                        cursorColor: UqoderColors.lime,
                         style: const TextStyle(
                           fontFamily: 'monospace',
                           fontSize: 14,
-                          height: 1.4,
+                          height: 1.6,
+                          color: UqoderColors.text,
                         ),
                         decoration: const InputDecoration.collapsed(
                           hintText: 'Escribe aquí…',
@@ -101,7 +140,7 @@ class _ErrorBanner extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
           children: [
-            Icon(Icons.error_outline, color: colors.onErrorContainer),
+            Icon(LucideIcons.alertCircle, color: colors.onErrorContainer),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -136,10 +175,18 @@ class _EmptyEditor extends StatelessWidget {
     return const Center(
       child: Padding(
         padding: EdgeInsets.all(24),
-        child: Text(
-          'Selecciona un archivo del workspace',
-          key: Key('editor-empty'),
-          textAlign: TextAlign.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(LucideIcons.code2, size: 40, color: UqoderColors.limeMuted),
+            SizedBox(height: 14),
+            Text(
+              'Selecciona un archivo del workspace',
+              key: Key('editor-empty'),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: UqoderColors.textMuted),
+            ),
+          ],
         ),
       ),
     );

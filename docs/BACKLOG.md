@@ -31,7 +31,26 @@ Estados: `propuesta`, `lista`, `en iteración`, `bloqueada`, `hecha` o `descarta
 
 ## Mejoras ordenadas
 
-_No hay elementos pendientes._
+### MEJ-001 — Interfaz con paneles dinámicos tipo VS Code
+
+- **Origen:** `EXP-002`.
+- **Estado:** en iteración.
+- **Prioridad propuesta:** `P2`.
+- **Problema observado:** la interfaz no ofrece paneles dinámicos que permitan mostrar, ocultar y reorganizar áreas de trabajo como en VS Code.
+- **Evidencia y frecuencia:** `EXP-002`, impacto percibido como idea/fricción de UX.
+- **Resultado esperado:** una distribución principal con explorador y terminal alternables: acoplados en pantallas anchas y superpuestos en estrechas; tema oscuro lima y terminal translúcida.
+- **Alcance incluido:** capa Flutter (`app/lib/features`), distribución, visibilidad de paneles, iconografía Lucide y tema visual.
+- **Fuera de alcance:** cambios en el contrato FRB, proot, LSP, visión o cualquier capa de Rust/infra.
+- **Capas previsibles:** Flutter.
+- **Criterios de aceptación:**
+  - [x] Existe un diseño de explorador y terminal con visibilidad alternable y superposición en pantallas estrechas.
+  - [x] El resultado es observable y verificable en pruebas Flutter.
+  - [ ] La legibilidad e interacción táctil se validan en tablet.
+- **Validación automatizada prevista:** pruebas específicas del módulo de UI afectado.
+- **Validación humana prevista:** usuario en tablet (`just app`).
+- **Riesgos o preguntas abiertas:** definir el comportamiento de acople y redimensionado sin exceder el alcance de la iteración.
+- **Iteración asignada:** `IT-001`.
+- **Resultado al cerrar:** pendiente.
 
 ## Plantilla de mejora
 
